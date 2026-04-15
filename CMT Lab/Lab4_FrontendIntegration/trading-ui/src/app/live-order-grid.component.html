@@ -1,0 +1,24 @@
+import { Component, OnInit } from '@angular/core';
+import { WebsocketService } from '../websocket.service';
+
+@Component({
+  selector: 'app-live-order-grid',
+  templateUrl: './live-order-grid.component.html',
+  styleUrls: ['./live-order-grid.component.css']
+})
+export class LiveOrderGridComponent implements OnInit {
+  orders: any[] = [];
+
+  constructor(private wsService: WebsocketService) {}
+
+  ngOnInit(): void {
+    this.wsService.getMessages().subscribe({
+      next: (msg) => {
+        console.log('Order received:', msg);
+        this.orders.push(msg);
+      },
+      error: (err) => console.error('WebSocket error:', err),
+      complete: () => console.log('WebSocket connection closed')
+    });
+  }
+}
